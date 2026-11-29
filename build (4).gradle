@@ -1,0 +1,37 @@
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation libs.kotlin.test
+    implementation project(':core')
+}
+
+kotlin {
+    jvmToolchain(libs.versions.app.jvm.get().toInteger())
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = providers.gradleProperty('mainClass').orElse('org.example.MainKt')
+}
+
+// Convenience: run the honest own-AI vs no-key comparison (`Compare.kt`).
+tasks.register('runCompare', JavaExec) {
+    group = 'application'
+    description = 'Run ModelBenchmark: own AI vs no-key Pollinations'
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.example.CompareKt'
+}

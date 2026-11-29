@@ -1,0 +1,13 @@
+// JVM server app: serve our own AI on the internet (free hosting) via :core LocalLlmServer.
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    id 'application'
+}
+
+kotlin { jvmToolchain(libs.versions.app.jvm.get().toInteger()) }
+
+dependencies {
+    implementation project(':core')
+}
+
+application { mainClass = 'org.example.anubad.LocalServerMainKt' }

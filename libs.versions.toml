@@ -1,0 +1,25 @@
+# Gradle Version Catalog: one place for versions. Edit here, not across build files.
+# NOTE on Android: agp + kotlin + Gradle-wrapper must be MUTUALLY compatible; see android/README.md.
+[versions]
+kotlin = "2.4.21"
+agp = "9.0.1"            # Android scaffold; NOT verified here. For AGP 8.x you also need Gradle 9.5. See android/README.
+foojay = "1.0.0"
+
+app-jvm = "21"           # root app + Kotlin toolchain
+core-jvm = "17"          # :core bytecode (Android-friendly); still built on JDK 21
+android-jvm = "17"
+
+android-compile-sdk = "35"
+android-min-sdk = "26"
+android-target-sdk = "35"
+android-version-code = "1"
+android-version-name = "1.0-SNAPSHOT"
+
+[libraries]
+kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+foojay = { id = "org.gradle.toolchains.foojay-resolver-convention", version.ref = "foojay" }

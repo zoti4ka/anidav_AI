@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'Anubad_AI'
+include ':core'
+include ':server'
+// Android scaffold lives in `android/` but is NOT included while its AGP/Kotlin/Gradle versions
+// are being matched. Re-enable with `include ':android'` only on a working, matching setup.
+// include ':android'

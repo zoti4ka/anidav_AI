@@ -1,0 +1,23 @@
+# Render Blueprint (free) for OUR OWN AI. NOT verified end-to-end; user creates account + accepts
+# Render's terms. Requires the project pushed to a GitHub/GitLab repo. No provider keys; no secrets
+# in repo. PUBLIC: keep ANUBAD_SERVER_TOKEN set + safety + rate-limit; verify Render free-tier terms.
+services:
+  - type: web
+    name: anubad-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    branch: main
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8080
+      # Optional shared token for OUR server (you generate it; NOT a provider key; not committed).
+      # Set value in Render dashboard; never put it here.
+      - key: ANUBAD_SERVER_TOKEN
+        sync: false
+      # Optional training corpus (plain text); our model is OURS, no external weights/keys.
+      # - key: CORPUS
+      #   value: "..."

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anubad_AI — выбор персонажа для ролевой игры</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Anubad_AI</h1>
+    <p class="sub">Приложение с выбором персонажей для ролевой игры · эталон: Emochi</p>
+  </header>
+
+  <main>
+    <section id="characters" class="panel">
+      <h2>Выбор персонажа</h2>
+      <input id="search" type="search" placeholder="Поиск по имени/тегам…" />
+      <ul id="character-list"></ul>
+    </section>
+
+    <section id="chat" class="panel">
+      <h2 id="chat-title">Диалог</h2>
+      <div id="selected-info" class="muted">Выберите персонажа слева.</div>
+      <div id="log" class="log" aria-live="polite"></div>
+      <form id="composer">
+        <input id="message" type="text" placeholder="Скажите что-то в истории…" autocomplete="off" />
+        <button type="submit">Отправить</button>
+      </form>
+      <p id="status" class="muted"></p>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    Сайт-скелет. ИИ: ваш собственный движок / бесплатный no-key Pollinations / Claude·ChatGPT·DeepSeek с ключом.
+    Персонажи — данные, не authority; safety не отключается. 18+ при моделировании Emochi.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

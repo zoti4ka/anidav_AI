@@ -1,0 +1,17 @@
+// Shared verified Kotlin core: pure Kotlin, no Android, no external deps, no secrets.
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+}
+
+kotlin {
+    // JVM 17 bytecode: usable by Android (and JVM apps on 21) once versions are matched.
+    jvmToolchain(libs.versions.core.jvm.get().toInteger())
+}
+
+dependencies {
+    testImplementation libs.kotlin.test
+}
+
+test {
+    useJUnitPlatform()
+}
